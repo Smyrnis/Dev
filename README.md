@@ -16,10 +16,18 @@ Supports Ubuntu/Debian systems with `apt` and Arch systems with `pacman`.
 
 ## Quick start
 
+Clone the repo if you want to inspect or edit it before installing:
+
 ```bash
 git clone https://github.com/YOURUSERNAME/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 bash install.sh
+```
+
+Or install directly with `curl`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Smyrnis/dev/main/install.sh | bash
 ```
 
 ## What it does

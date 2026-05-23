@@ -28,8 +28,8 @@ if [[ "$OSTYPE" != "linux-gnu"* ]]; then
   error "This script is for Linux only."
 fi
 
-log "Starting dotfiles install..."
-log "Dotfiles dir: $DOTFILES_DIR"
+log "Starting dev install..."
+log "dev dir: $DOTFILES_DIR"
 
 DISTRO="$(require_supported_distro)"
 log "Detected package manager: $DISTRO"
