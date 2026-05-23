@@ -1,43 +1,55 @@
-# Development Environment autoinstall
+# dotfiles
 
-The main idea is to have a repo to make the installation of all of my personal development environment.
+My personal development environment. One script to install everything, one to remove it.
 
-## The application that i have on my personal environment
+## Stack
 
-For terminal : Ghostty
-For terminal look: zsh
-For terminal sessionizer: tmux (the multiplexer is not used from tmux , it is used from the ghostty native multiplexer)
-For Browser : Chrome (for now till ladybird has a stable version)
-For Editor : Zed (i want to learn vim moitions and move to neovim)
+| Tool | Purpose |
+|------|---------|
+| Ghostty | Terminal |
+| zsh + oh-my-zsh | Shell |
+| tmux | Session management |
+| Zed | Editor (transitioning to Neovim) |
+| Chrome | Browser (until Ladybird is stable) |
 
-### The core idea is to have one install script to make all of them auto install. 
-### Also have the an unistall script to make all of them unistall.
-### Also have scripts of install and unistall with the core of them as a whole package
-As the whole package i mean that the creation of the main is going to like 
-terminal : Ghostty | zsh | tmux
-Browser : Chrome
-Editor : zed with the custome settings.json , and later the neovim with the custrom .lua configs and keymaps.
-e.t.c
+## Quick start
 
+```bash
+git clone https://github.com/YOURUSERNAME/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+bash install.sh
+```
 
-### Also i want move to arch with hyprland 
+## What it does
 
-I want to make custom dotfiles that i can manage and have the development of.
-The hyperland dotfiles that i will create will leave on an other repo , to make the changes more easly , and not have core files overlap with none core that are also can be used on other distros with justsome small changes 
+- Installs all packages via `apt` / `flatpak`
+- Symlinks all configs to their correct locations
+- Does **not** overwrite existing files — backs them up first
 
-### Other application i want to have to have.
-- Discord
-- Spotify
-- Docker CLI only 
-- LocalSent
+## Structure
 
-### What i want find 
-I want to find a good cli tool to manage databases.
-The application i want it to have similar power like dbeaver. 
-I want it to have multi db support, and create of connections to be made easy. 
+```
+dotfiles/
+├── install.sh          # install everything
+├── uninstall.sh        # remove everything
+├── packages/
+│   ├── terminal.sh     # ghostty + zsh + tmux
+│   ├── editor.sh       # zed + neovim
+│   └── extras.sh       # discord, spotify, docker, localsend
+├── configs/
+│   ├── ghostty/        # ghostty config
+│   ├── zsh/            # .zshrc + aliases
+│   ├── tmux/           # .tmux.conf
+│   ├── zed/            # settings.json
+│   └── nvim/           # init.lua + keymaps (later)
+└── scripts/
+    └── symlink.sh      # symlinking helper
+```
 
-### Last thing i want to find a fucking good way to manage the postgres database with not having to give user permissions to all of the fucking databases that i have. Make it easy for local development
+## Individual installs
 
-### Last
-I want to have the fucking steam to work. 
-And move from ubuntu to arch.
+```bash
+bash packages/terminal.sh
+bash packages/editor.sh
+bash packages/extras.sh
+```

@@ -1,0 +1,84 @@
+# =============================================================================
+# .zsh_aliases — your aliases
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Navigation
+# -----------------------------------------------------------------------------
+
+alias ..="cd .."
+alias ...="cd ../.."
+alias ....="cd ../../.."
+alias ~="cd ~"
+
+# -----------------------------------------------------------------------------
+# ls / eza
+# Install eza: sudo apt install eza
+# -----------------------------------------------------------------------------
+
+if command -v eza &>/dev/null; then
+  alias ls="eza --icons"
+  alias ll="eza -lah --icons --git"
+  alias lt="eza --tree --level=2 --icons"
+else
+  alias ls="ls --color=auto"
+  alias ll="ls -lah"
+fi
+
+# -----------------------------------------------------------------------------
+# Git
+# -----------------------------------------------------------------------------
+
+alias g="git"
+alias gs="git status"
+alias ga="git add"
+alias gc="git commit"
+alias gp="git push"
+alias gl="git log --oneline --graph --decorate"
+alias gd="git diff"
+alias gco="git checkout"
+alias gcb="git checkout -b"
+
+# -----------------------------------------------------------------------------
+# Editor
+# -----------------------------------------------------------------------------
+
+alias v="nvim"
+alias z="zed ."
+alias zf="zed"
+
+# -----------------------------------------------------------------------------
+# Docker
+# -----------------------------------------------------------------------------
+
+alias d="docker"
+alias dc="docker compose"
+alias dps="docker ps"
+alias dex="docker exec -it"
+alias dlogs="docker logs -f"
+
+# -----------------------------------------------------------------------------
+# System
+# -----------------------------------------------------------------------------
+
+alias reload="source ~/.zshrc"
+alias path='echo -e ${PATH//:/\\n}'
+alias ports="ss -tuln"
+alias myip="curl -s ifconfig.me"
+
+# -----------------------------------------------------------------------------
+# Postgres (local dev)
+# Uses the devuser role — see dotfiles README for setup
+# -----------------------------------------------------------------------------
+
+alias psql-local="psql -U devuser -h localhost"
+alias pg-start="sudo systemctl start postgresql"
+alias pg-stop="sudo systemctl stop postgresql"
+alias pg-status="sudo systemctl status postgresql"
+
+# -----------------------------------------------------------------------------
+# dotfiles management
+# -----------------------------------------------------------------------------
+
+alias dotfiles="cd ~/dotfiles"
+alias dots-update="cd ~/dotfiles && git pull && bash install.sh"
