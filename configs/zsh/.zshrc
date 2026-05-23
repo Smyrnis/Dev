@@ -1,55 +1,131 @@
-# =============================================================================
-# .zshrc — your shell config
-# =============================================================================
+# ~/.zshrc
+# Simple, lightweight Linux Zsh config
 
-# Path to oh-my-zsh
-export ZSH="$HOME/.oh-my-zsh"
+# -----------------------------
+# History
+# -----------------------------
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=5000
+SAVEHIST=5000
 
-# Theme — change this to whatever you want
-# Popular: robbyrussell, agnoster, af-magic, pure
-ZSH_THEME="robbyrussell"
+setopt APPEND_HISTORY
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
+setopt INC_APPEND_HISTORY
 
-# Plugins
-plugins=(
-  git
-  zsh-autosuggestions
-  zsh-syntax-highlighting
-  docker
-  fzf
-)
+# -----------------------------
+# Completion
+# -----------------------------
+autoload -Uz compinit
 
-if [[ -f "$ZSH/oh-my-zsh.sh" ]]; then
-  source "$ZSH/oh-my-zsh.sh"
+ZSH_COMPDUMP="${ZDOTDIR:-$HOME}/.zcompdump"
+
+if [[ -f "$ZSH_COMPDUMP" && "$ZSH_COMPDUMP" -nt /usr/share/zsh/functions/Completion ]]; then
+  compinit -C
+else
+  compinit
 fi
 
-# =============================================================================
-# Environment
-# =============================================================================
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' squeeze-slashes true
+zstyle ':completion:*' rehash true
 
-export EDITOR="zed --wait"        # change to nvim when you're ready
-export VISUAL="$EDITOR"
-export LANG="en_US.UTF-8"
+if [[ -n "$LS_COLORS" ]]; then
+  zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+fi
 
-# Path additions
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.cargo/bin:$PATH"    # Rust/Cargo
-export PATH="/usr/local/bin:$PATH"
+zmodload zsh/complist
+bindkey -M menuselect '^[[Z' reverse-menu-complete
 
-# =============================================================================
+# -----------------------------
+# Shell options
+# -----------------------------
+setopt AUTO_CD
+setopt AUTO_PUSHD
+setopt PUSHD_IGNORE_DUPS
+setopt CORRECT
+setopt INTERACTIVE_COMMENTS
+setopt NO_BEEP
+
+# -----------------------------
+# Keybindings
+# -----------------------------
+bindkey -e
+bindkey '^[[A' history-search-backward
+bindkey '^[[B' history-search-forward
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^R' history-incremental-search-backward
+
+# -----------------------------
+# Colors
+# -----------------------------
+autoload -Uz colors && colors
+
+if command -v dircolors >/dev/null 2>&1; then
+  eval "$(dircolors -b)"
+fi
+
+# -----------------------------
+# Git branch helper
+# -----------------------------
+git_branch() {
+  local branch
+
+  branch=$(git symbolic-ref --short HEAD 2>/dev/null) || \
+  branch=$(git rev-parse --short HEAD 2>/dev/null) || \
+  return
+
+  echo " ${fg[magenta]}(${branch})%f"
+}
+
+# -----------------------------
+# Prompt
+# user@machine dir git-branch
+# -----------------------------
+setopt PROMPT_SUBST
+
+PROMPT='${fg[cyan]}%n%f@${fg[green]}%m%f ${fg[blue]}%~%f$(git_branch) %# '
+
+# -----------------------------
 # Aliases
-# =============================================================================
+# -----------------------------
+alias ls='ls --color=auto'
+#alias ll='ls -lah --color=auto'
+#alias la='ls -A --color=auto'
+#alias l='ls -CF --color=auto'
 
-[[ -f "$HOME/.zsh_aliases" ]] && source "$HOME/.zsh_aliases"
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
 
-# =============================================================================
-# fzf
-# =============================================================================
+alias grep='grep --color=auto'
+alias egrep='egrep --color=auto'
+alias fgrep='fgrep --color=auto'
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+alias g='git'
+alias gs='git status'
+alias ga='git add'
+#alias gc='git commit'
+alias gp='git push'
+alias gl='git pull'
+alias gd='git diff'
+alias gb='git branch'
+alias gco='git checkout'
+alias gc='git commit -m'
 
-# =============================================================================
-# Local overrides (not tracked in git)
-# Put machine-specific stuff in ~/.zshrc.local
-# =============================================================================
+# -----------------------------
+# PATH additions
+# -----------------------------
+[[ -d "$HOME/bin" ]] && export PATH="$HOME/bin:$PATH"
+[[ -d "$HOME/.local/bin" ]] && export PATH="$HOME/.local/bin:$PATH"
 
-[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+# -----------------------------
+# Optional: fzf integration if installed
+# -----------------------------
+#if command -v fzf >/dev/null 2>&1; then
+#  source <(fzf --zsh 2>/dev/null)
+#fi

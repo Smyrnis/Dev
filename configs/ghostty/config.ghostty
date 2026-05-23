@@ -3,10 +3,9 @@ font-family = JetBrainsMono Nerd Font
 font-size = 11
 font-feature = -liga,-calt
 
-theme = Aura
+theme = Rose Pine
+#theme = Catppuccin Frappe
 # Make cyan / bright-cyan ANSI backgrounds blend into the terminal background
-palette = 6=#15141b
-palette = 14=#15141b
 
 # Cursor
 cursor-style = block
@@ -34,15 +33,15 @@ tab-inherit-working-directory = true
 split-inherit-working-directory = true
 
 # Mouse / clipboard
-copy-on-select = clipboard
-selection-clear-on-copy = false
+#copy-on-select = clipboard
+#selection-clear-on-copy = false
 mouse-hide-while-typing = true
 
 #
 # Make window decoration to be none on hyprland as there is no need for the top bar.
 #
 #window-decoration = none
-window-decoration = auto
+window-decoration = none
 
 # Keybindings
 #keybind = super+v=paste_from_clipboard
