@@ -1,90 +1,89 @@
+// Zed settings
+//
+// Author : Giannis Smyrnis.
+// Created by : auto-installer.
+// By : Personal development environment.
+// 
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
 {
-  // ==========================================================================
-  // Zed settings.json
-  // Docs: https://zed.dev/docs/configuring-zed
-  // ==========================================================================
-
-  // --------------------------------------------------------------------------
-  // Font
-  // --------------------------------------------------------------------------
-  "buffer_font_family": "JetBrainsMono Nerd Font",
-  "buffer_font_size": 14,
-  "ui_font_family": "JetBrainsMono Nerd Font",
-  "ui_font_size": 14,
-
-  // --------------------------------------------------------------------------
-  // Theme
-  // --------------------------------------------------------------------------
-  "theme": {
-    "mode": "dark",
-    "light": "One Light",
-    "dark": "Catppuccin Mocha"
-  },
-
-  // --------------------------------------------------------------------------
-  // Editor
-  // --------------------------------------------------------------------------
-  "tab_size": 2,
-  "hard_tabs": false,
-  "soft_wrap": "none",
-  "show_whitespaces": "boundary",
-  "cursor_blink": true,
-  "relative_line_numbers": false,   // set to true when moving to vim motions
-
-  // --------------------------------------------------------------------------
-  // Vim motions
-  // Enable this when you're ready to start learning
-  // --------------------------------------------------------------------------
-  "vim_mode": false,
-
-  // --------------------------------------------------------------------------
-  // Format on save
-  // --------------------------------------------------------------------------
-  "format_on_save": "on",
-  "formatter": "language_server",
-
-  // --------------------------------------------------------------------------
-  // Git
-  // --------------------------------------------------------------------------
-  "git": {
+  "preview_tabs": {
+    "enable_preview_multibuffer_from_code_navigation": true,
+    "enable_preview_file_from_code_navigation": true,
+    "enable_preview_from_multibuffer": true,
+    "enable_preview_from_project_panel": true,
     "enabled": true,
-    "git_gutter": "tracked_files"
+    "enable_preview_from_file_finder": true
   },
-
-  // --------------------------------------------------------------------------
-  // File tree
-  // --------------------------------------------------------------------------
+  "cli_default_open_behavior": "existing_window",
+  "diff_view_style": "unified",
+  "agent_servers": {
+    "codex-acp": {
+      "type": "registry"
+    },
+    "github-copilot-cli": {
+      "type": "registry",
+    },
+  },
+  "title_bar": {
+    "show_branch_status_icon": true,
+  },
+  "icon_theme": "Light Charmed Icons",
+  "use_system_path_prompts": false,
+  "use_system_prompts": false,
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 200,
+    },
+  },
+  "use_smartcase_search": true,
+  "proxy": "",
+  "git_panel": {
+    "dock": "left",
+  },
   "project_panel": {
     "dock": "left",
+  },
+  "outline_panel": {
+    "expand_outlines_with_depth": 0,
+    "indent_size": 10.0,
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "right",
+  },
+  "agent": {
+    "default_profile": "write",
+    "default_model": {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "enable_thinking": false,
+    },
+    "dock": "right",
+    "sidebar_side": "right",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "telemetry": {
+    "diagnostics": true,
+    "metrics": false,
+  },
+  "session": {
+    "trust_all_worktrees": true,
+  },
+  "base_keymap": "JetBrains",
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "dark",
+    "light": "Summer",
+    "dark": "JetBrains Dark",
+  },
+  "tabs": {
     "file_icons": true,
-    "folder_icons": true,
-    "git_status": true
   },
-
-  // --------------------------------------------------------------------------
-  // Terminal (built-in)
-  // --------------------------------------------------------------------------
-  "terminal": {
-    "font_family": "JetBrainsMono Nerd Font",
-    "font_size": 13,
-    "shell": {
-      "program": "zsh"
-    }
-  },
-
-  // --------------------------------------------------------------------------
-  // Language overrides
-  // --------------------------------------------------------------------------
-  "languages": {
-    "TypeScript": {
-      "tab_size": 2,
-      "format_on_save": "on"
-    },
-    "Python": {
-      "tab_size": 4
-    },
-    "Rust": {
-      "tab_size": 4
-    }
-  }
 }

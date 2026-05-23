@@ -32,12 +32,24 @@ remove_symlink() {
   fi
 }
 
+remove_empty_dir() {
+  local target="$1"
+  if [[ -d "$target" ]]; then
+    rmdir "$target" 2>/dev/null || true
+  fi
+}
+
 log "Removing config symlinks..."
 
 remove_symlink "$HOME/.zshrc"
+remove_symlink "$HOME/.zsh_aliases"
 remove_symlink "$HOME/.tmux.conf"
 remove_symlink "$HOME/.config/ghostty/config"
 remove_symlink "$HOME/.config/zed/settings.json"
+remove_symlink "$HOME/.config/nvim"
+
+remove_empty_dir "$HOME/.config/ghostty"
+remove_empty_dir "$HOME/.config/zed"
 
 ok "Symlinks removed."
 

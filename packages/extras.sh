@@ -5,6 +5,10 @@
 
 set -e
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/../scripts/common.sh"
+DISTRO="${1:-$(require_supported_distro)}"
+
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
 NC='\033[0m'
@@ -12,22 +16,13 @@ NC='\033[0m'
 ok()  { echo -e "${GREEN}[extras]${NC} $1"; }
 log() { echo -e "${BLUE}[extras]${NC} $1"; }
 
-# Ensure flatpak is available
-ensure_flatpak() {
-  if ! command -v flatpak &>/dev/null; then
-    log "Installing flatpak..."
-    sudo apt install -y flatpak
-    sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-  fi
-}
-
 # =============================================================================
 # Discord
 # =============================================================================
 
 if ! flatpak list 2>/dev/null | grep -q "com.discordapp.Discord"; then
   log "Installing Discord..."
-  ensure_flatpak
+  ensure_flatpak "$DISTRO"
   flatpak install -y flathub com.discordapp.Discord
   ok "Discord installed"
 else
@@ -40,7 +35,7 @@ fi
 
 if ! flatpak list 2>/dev/null | grep -q "com.spotify.Client"; then
   log "Installing Spotify..."
-  ensure_flatpak
+  ensure_flatpak "$DISTRO"
   flatpak install -y flathub com.spotify.Client
   ok "Spotify installed"
 else
@@ -53,20 +48,23 @@ fi
 
 if ! command -v docker &>/dev/null; then
   log "Installing Docker CLI..."
-  sudo apt install -y ca-certificates curl gnupg
-  sudo install -m 0755 -d /etc/apt/keyrings
-  curl -fsSL https://download.docker.com/linux/ubuntu/gpg | \
-    sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-  sudo chmod a+r /etc/apt/keyrings/docker.gpg
+  if [[ "$DISTRO" == "pacman" ]]; then
+    install_packages "$DISTRO" docker
+  else
+    install_packages "$DISTRO" ca-certificates curl gnupg
+    sudo install -m 0755 -d /etc/apt/keyrings
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg | \
+      sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+    sudo chmod a+r /etc/apt/keyrings/docker.gpg
 
-  echo \
-    "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
-    https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
-    sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+    echo \
+      "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+      https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+      sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
-  sudo apt update -qq
-  # CLI only — no docker-ce daemon, no desktop
-  sudo apt install -y docker-ce-cli
+    sudo apt update -qq
+    install_packages "$DISTRO" docker-ce-cli
+  fi
   ok "Docker CLI installed"
 else
   ok "Docker CLI already installed"
@@ -78,7 +76,7 @@ fi
 
 if ! flatpak list 2>/dev/null | grep -q "org.localsend.LocalSend"; then
   log "Installing LocalSend..."
-  ensure_flatpak
+  ensure_flatpak "$DISTRO"
   flatpak install -y flathub org.localsend.LocalSend
   ok "LocalSend installed"
 

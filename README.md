@@ -2,6 +2,8 @@
 
 My personal development environment. One script to install everything, one to remove it.
 
+Supports Ubuntu/Debian systems with `apt` and Arch systems with `pacman`.
+
 ## Stack
 
 | Tool | Purpose |
@@ -22,9 +24,11 @@ bash install.sh
 
 ## What it does
 
-- Installs all packages via `apt` / `flatpak`
+- Installs packages via `apt` or `pacman`
+- Uses Flatpak for apps that are distributed best through Flathub
+- Sets Ghostty as the default terminal on Ubuntu/GNOME and removes Ptyxis if it is installed
 - Symlinks all configs to their correct locations
-- Does **not** overwrite existing files — backs them up first
+- Does **not** overwrite existing files — backs them up first with timestamped `.bak.*` names
 
 ## Structure
 
@@ -41,8 +45,9 @@ dotfiles/
 │   ├── zsh/            # .zshrc + aliases
 │   ├── tmux/           # .tmux.conf
 │   ├── zed/            # settings.json
-│   └── nvim/           # init.lua + keymaps (later)
+│   └── nvim/           # modular Neovim config
 └── scripts/
+    ├── common.sh       # distro/package-manager helpers
     └── symlink.sh      # symlinking helper
 ```
 

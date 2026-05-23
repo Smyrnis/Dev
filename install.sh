@@ -6,6 +6,7 @@
 set -e
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$DOTFILES_DIR/scripts/common.sh"
 
 # Colors
 RED='\033[0;31m'
@@ -30,21 +31,27 @@ fi
 log "Starting dotfiles install..."
 log "Dotfiles dir: $DOTFILES_DIR"
 
-# Update package list once
-sudo apt update -qq
+DISTRO="$(require_supported_distro)"
+log "Detected package manager: $DISTRO"
+
+# Refresh package metadata once.
+refresh_packages "$DISTRO"
+
+log "Installing bootstrap tools..."
+install_packages "$DISTRO" curl git tar gzip
 
 # =============================================================================
 # Run package installs
 # =============================================================================
 
 log "Installing terminal stack..."
-bash "$DOTFILES_DIR/packages/terminal.sh"
+bash "$DOTFILES_DIR/packages/terminal.sh" "$DISTRO"
 
 log "Installing editor stack..."
-bash "$DOTFILES_DIR/packages/editor.sh"
+bash "$DOTFILES_DIR/packages/editor.sh" "$DISTRO"
 
 log "Installing extras..."
-bash "$DOTFILES_DIR/packages/extras.sh"
+bash "$DOTFILES_DIR/packages/extras.sh" "$DISTRO"
 
 # =============================================================================
 # Symlink all configs

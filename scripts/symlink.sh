@@ -22,14 +22,16 @@ warn() { echo -e "${YELLOW}[backup]${NC} $1"; }
 safe_link() {
   local src="$1"   # file in dotfiles repo
   local dest="$2"  # where it should live on the system
+  local backup
 
   # Create parent dir if it doesn't exist
   mkdir -p "$(dirname "$dest")"
 
   # If dest exists and is not already a symlink to src
   if [[ -e "$dest" && ! -L "$dest" ]]; then
-    warn "Backing up $dest → $dest.bak"
-    mv "$dest" "$dest.bak"
+    backup="$dest.bak.$(date +%Y%m%d%H%M%S)"
+    warn "Backing up $dest -> $backup"
+    mv "$dest" "$backup"
   fi
 
   # If already the right symlink, skip
@@ -39,7 +41,7 @@ safe_link() {
   fi
 
   ln -sf "$src" "$dest"
-  ok "$dest → $src"
+  ok "$dest -> $src"
 }
 
 # =============================================================================
@@ -59,7 +61,7 @@ safe_link "$DOTFILES_DIR/configs/tmux/.tmux.conf"  "$HOME/.tmux.conf"
 # ghostty
 # =============================================================================
 
-safe_link "$DOTFILES_DIR/configs/ghostty/config"   "$HOME/.config/ghostty/config"
+safe_link "$DOTFILES_DIR/configs/ghostty/config.ghostty"   "$HOME/.config/ghostty/config"
 
 # =============================================================================
 # zed
@@ -68,7 +70,7 @@ safe_link "$DOTFILES_DIR/configs/ghostty/config"   "$HOME/.config/ghostty/config
 safe_link "$DOTFILES_DIR/configs/zed/settings.json" "$HOME/.config/zed/settings.json"
 
 # =============================================================================
-# neovim (uncomment when ready)
+# neovim
 # =============================================================================
 
-# safe_link "$DOTFILES_DIR/configs/nvim" "$HOME/.config/nvim"
+safe_link "$DOTFILES_DIR/configs/nvim" "$HOME/.config/nvim"

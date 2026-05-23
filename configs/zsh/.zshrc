@@ -18,7 +18,9 @@ plugins=(
   fzf
 )
 
-source $ZSH/oh-my-zsh.sh
+if [[ -f "$ZSH/oh-my-zsh.sh" ]]; then
+  source "$ZSH/oh-my-zsh.sh"
+fi
 
 # =============================================================================
 # Environment
@@ -37,7 +39,7 @@ export PATH="/usr/local/bin:$PATH"
 # Aliases
 # =============================================================================
 
-source "$HOME/.zsh_aliases"
+[[ -f "$HOME/.zsh_aliases" ]] && source "$HOME/.zsh_aliases"
 
 # =============================================================================
 # fzf

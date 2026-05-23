@@ -1,18 +1,19 @@
-#
-# Needs a little bit of work , more to make it actuall good.
-#
-#
 # Font
 font-family = JetBrainsMono Nerd Font
 font-size = 11
 font-feature = -liga,-calt
 
 theme = Aura
+# Make cyan / bright-cyan ANSI backgrounds blend into the terminal background
+palette = 6=#15141b
+palette = 14=#15141b
 
 # Cursor
 cursor-style = block
-cursor-style-blink = false
+cursor-style-blink = true
 
+# Scroll
+scrollbar = never
 
 # Window
 window-padding-balance = false
@@ -20,12 +21,28 @@ background-opacity = 0.9
 window-save-state = never
 resize-overlay = never
 
+# Close behavior
+confirm-close-surface = false
+
+# Shell integration
+# Change to zsh if it is available.
+shell-integration = none
+
+# Working directory behavior
+window-inherit-working-directory = true
+tab-inherit-working-directory = true
+split-inherit-working-directory = true
+
+# Mouse / clipboard
+copy-on-select = clipboard
+selection-clear-on-copy = false
+mouse-hide-while-typing = true
+
 #
 # Make window decoration to be none on hyprland as there is no need for the top bar.
 #
 #window-decoration = none
 window-decoration = auto
-
 
 # Keybindings
 #keybind = super+v=paste_from_clipboard
@@ -33,3 +50,15 @@ window-decoration = auto
 #keybind = shift+enter=text:\x1b\r
 
 # vi: ft=ini
+
+# Notifications for long-running commands when Ghostty is unfocused
+notify-on-command-finish = unfocused
+notify-on-command-finish-after = 3s
+notify-on-command-finish-action = notify
+
+# Tabs
+window-show-tab-bar = auto
+window-new-tab-position = current
+
+# Auto-updates
+auto-update = off

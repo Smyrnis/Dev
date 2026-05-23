@@ -5,6 +5,10 @@
 
 set -e
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/../scripts/common.sh"
+DISTRO="${1:-$(require_supported_distro)}"
+
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
 NC='\033[0m'
@@ -12,13 +16,81 @@ NC='\033[0m'
 ok()  { echo -e "${GREEN}[terminal]${NC} $1"; }
 log() { echo -e "${BLUE}[terminal]${NC} $1"; }
 
+install_ghostty() {
+  if [[ "$DISTRO" == "pacman" ]]; then
+    install_packages "$DISTRO" ghostty
+    return
+  fi
+
+  if apt-cache show ghostty >/dev/null 2>&1; then
+    install_packages "$DISTRO" ghostty
+    return
+  fi
+
+  log "Ghostty is not available from apt; using the Ubuntu package installer..."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/mkasberg/ghostty-ubuntu/HEAD/install.sh)"
+}
+
+set_ghostty_default_terminal() {
+  local ghostty_bin
+  local terminals_file="$HOME/.config/ubuntu-xdg-terminals.list"
+  local desktop_id="com.mitchellh.ghostty.desktop"
+
+  ghostty_bin="$(command -v ghostty || true)"
+  if [[ -z "$ghostty_bin" ]]; then
+    log "Ghostty command was not found; skipping default terminal setup"
+    return
+  fi
+
+  if command -v update-alternatives >/dev/null 2>&1; then
+    sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator "$ghostty_bin" 80
+    sudo update-alternatives --set x-terminal-emulator "$ghostty_bin"
+  fi
+
+  if command -v gsettings >/dev/null 2>&1; then
+    gsettings set org.gnome.desktop.default-applications.terminal exec "$ghostty_bin" 2>/dev/null || true
+    gsettings set org.gnome.desktop.default-applications.terminal exec-arg "" 2>/dev/null || true
+  fi
+
+  if [[ "$DISTRO" == "apt" ]]; then
+    mkdir -p "$(dirname "$terminals_file")"
+
+    if [[ -f "$terminals_file" ]]; then
+      grep -v -E '^(com\.mitchellh\.ghostty\.desktop|org\.gnome\.Ptyxis\.desktop)' "$terminals_file" > "$terminals_file.tmp" || true
+      {
+        echo "$desktop_id"
+        cat "$terminals_file.tmp"
+      } > "$terminals_file"
+      rm -f "$terminals_file.tmp"
+    else
+      echo "$desktop_id" > "$terminals_file"
+    fi
+  fi
+
+  ok "Ghostty set as default terminal"
+}
+
+remove_ptyxis_on_ubuntu() {
+  if [[ "$DISTRO" != "apt" ]]; then
+    return
+  fi
+
+  if dpkg-query -W -f='${Status}' ptyxis 2>/dev/null | grep -q "install ok installed"; then
+    log "Removing Ptyxis..."
+    sudo apt purge -y ptyxis
+    ok "Ptyxis removed"
+  else
+    ok "Ptyxis not installed"
+  fi
+}
+
 # =============================================================================
 # zsh
 # =============================================================================
 
 if ! command -v zsh &>/dev/null; then
   log "Installing zsh..."
-  sudo apt install -y zsh
+  install_packages "$DISTRO" zsh
   ok "zsh installed"
 else
   ok "zsh already installed"
@@ -61,7 +133,7 @@ fi
 
 if ! command -v tmux &>/dev/null; then
   log "Installing tmux..."
-  sudo apt install -y tmux
+  install_packages "$DISTRO" tmux
   ok "tmux installed"
 else
   ok "tmux already installed"
@@ -80,13 +152,11 @@ fi
 
 if ! command -v ghostty &>/dev/null; then
   log "Installing Ghostty..."
-  # Ghostty installs via flatpak on Ubuntu
-  if ! command -v flatpak &>/dev/null; then
-    sudo apt install -y flatpak
-    sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-  fi
-  flatpak install -y flathub com.mitchellh.ghostty
+  install_ghostty
   ok "Ghostty installed"
 else
   ok "Ghostty already installed"
 fi
+
+set_ghostty_default_terminal
+remove_ptyxis_on_ubuntu
