@@ -23,7 +23,7 @@ e.t.c
 ### Also i want move to arch with hyprland 
 
 I want to make custom dotfiles that i can manage and have the development of.
-
+The hyperland dotfiles that i will create will leave on an other repo , to make the changes more easly , and not have core files overlap with none core that are also can be used on other distros with justsome small changes 
 
 ### Other application i want to have to have.
 - Discord
