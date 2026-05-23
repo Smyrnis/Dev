@@ -50,8 +50,8 @@ bash "$DOTFILES_DIR/packages/terminal.sh" "$DISTRO"
 log "Installing editor stack..."
 bash "$DOTFILES_DIR/packages/editor.sh" "$DISTRO"
 
-log "Installing extras..."
-bash "$DOTFILES_DIR/packages/extras.sh" "$DISTRO"
+# log "Installing extras..."
+# bash "$DOTFILES_DIR/packages/extras.sh" "$DISTRO"
 
 # =============================================================================
 # Symlink all configs

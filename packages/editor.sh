@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Editor stack: Zed + Neovim
+# Editor stack: Neovim
 # =============================================================================
 
 set -e
@@ -15,22 +15,6 @@ NC='\033[0m'
 
 ok()  { echo -e "${GREEN}[editor]${NC} $1"; }
 log() { echo -e "${BLUE}[editor]${NC} $1"; }
-
-# =============================================================================
-# Zed
-# =============================================================================
-
-if ! command -v zed &>/dev/null; then
-  log "Installing Zed..."
-  if [[ "$DISTRO" == "pacman" ]]; then
-    install_packages "$DISTRO" zed
-  else
-    curl -f https://zed.dev/install.sh | sh
-  fi
-  ok "Zed installed"
-else
-  ok "Zed already installed"
-fi
 
 # =============================================================================
 # Neovim
