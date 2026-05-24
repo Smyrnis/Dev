@@ -47,7 +47,7 @@ window-new-tab-position = current
 
 # GTK/Linux bottom tabs
 gtk-tabs-location = bottom
-gtk-toolbar-style = flat
+gtk-toolbar-style = raised
 gtk-wide-tabs = false
 
 # Notifications
