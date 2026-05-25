@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Terminal stack: Ghostty + zsh + oh-my-zsh + tmux
+# Terminal stack: Kitty + zsh + oh-my-zsh + tmux
 # =============================================================================
 
 set -e
@@ -16,39 +16,28 @@ NC='\033[0m'
 ok()  { echo -e "${GREEN}[terminal]${NC} $1"; }
 log() { echo -e "${BLUE}[terminal]${NC} $1"; }
 
-install_ghostty() {
-  if [[ "$DISTRO" == "pacman" ]]; then
-    install_packages "$DISTRO" ghostty
-    return
-  fi
-
-  if apt-cache show ghostty >/dev/null 2>&1; then
-    install_packages "$DISTRO" ghostty
-    return
-  fi
-
-  log "Ghostty is not available from apt; using the Ubuntu package installer..."
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/mkasberg/ghostty-ubuntu/HEAD/install.sh)"
+install_kitty() {
+  install_packages "$DISTRO" kitty
 }
 
-set_ghostty_default_terminal() {
-  local ghostty_bin
+set_kitty_default_terminal() {
+  local kitty_bin
   local terminals_file="$HOME/.config/ubuntu-xdg-terminals.list"
-  local desktop_id="com.mitchellh.ghostty.desktop"
+  local desktop_id="kitty.desktop"
 
-  ghostty_bin="$(command -v ghostty || true)"
-  if [[ -z "$ghostty_bin" ]]; then
-    log "Ghostty command was not found; skipping default terminal setup"
+  kitty_bin="$(command -v kitty || true)"
+  if [[ -z "$kitty_bin" ]]; then
+    log "Kitty command was not found; skipping default terminal setup"
     return
   fi
 
   if command -v update-alternatives >/dev/null 2>&1; then
-    sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator "$ghostty_bin" 80
-    sudo update-alternatives --set x-terminal-emulator "$ghostty_bin"
+    sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator "$kitty_bin" 80
+    sudo update-alternatives --set x-terminal-emulator "$kitty_bin"
   fi
 
   if command -v gsettings >/dev/null 2>&1; then
-    gsettings set org.gnome.desktop.default-applications.terminal exec "$ghostty_bin" 2>/dev/null || true
+    gsettings set org.gnome.desktop.default-applications.terminal exec "$kitty_bin" 2>/dev/null || true
     gsettings set org.gnome.desktop.default-applications.terminal exec-arg "" 2>/dev/null || true
   fi
 
@@ -56,7 +45,7 @@ set_ghostty_default_terminal() {
     mkdir -p "$(dirname "$terminals_file")"
 
     if [[ -f "$terminals_file" ]]; then
-      grep -v -E '^(com\.mitchellh\.ghostty\.desktop|org\.gnome\.Ptyxis\.desktop)' "$terminals_file" > "$terminals_file.tmp" || true
+      grep -v -E '^(kitty\.desktop|com\.mitchellh\.ghostty\.desktop|org\.gnome\.Ptyxis\.desktop)' "$terminals_file" > "$terminals_file.tmp" || true
       {
         echo "$desktop_id"
         cat "$terminals_file.tmp"
@@ -67,7 +56,7 @@ set_ghostty_default_terminal() {
     fi
   fi
 
-  ok "Ghostty set as default terminal"
+  ok "Kitty set as default terminal"
 }
 
 remove_ptyxis_on_ubuntu() {
@@ -147,16 +136,16 @@ if [[ ! -d "$HOME/.tmux/plugins/tpm" ]]; then
 fi
 
 # =============================================================================
-# Ghostty
+# Kitty
 # =============================================================================
 
-if ! command -v ghostty &>/dev/null; then
-  log "Installing Ghostty..."
-  install_ghostty
-  ok "Ghostty installed"
+if ! command -v kitty &>/dev/null; then
+  log "Installing Kitty..."
+  install_kitty
+  ok "Kitty installed"
 else
-  ok "Ghostty already installed"
+  ok "Kitty already installed"
 fi
 
-set_ghostty_default_terminal
+set_kitty_default_terminal
 remove_ptyxis_on_ubuntu

@@ -1,5 +1,5 @@
 # ~/.zshrc
-# Clean, lightweight zsh config for Ghostty
+# Clean, lightweight zsh config for Kitty
 
 # ─────────────────────────────
 # History
@@ -88,7 +88,7 @@ git_branch() {
 
 # ─────────────────────────────
 # Prompt
-# Clean Ghostty-friendly prompt
+# Clean Kitty-friendly prompt
 # ─────────────────────────────
 PROMPT='%{%F{cyan}%}%n%{%f%}@%{%F{green}%}%m%{%f%} %{%F{blue}%}%~%{%f%}$(git_branch) %# '
 

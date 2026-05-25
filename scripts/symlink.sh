@@ -58,10 +58,10 @@ safe_link "$DOTFILES_DIR/configs/zsh/.zsh_aliases"  "$HOME/.zsh_aliases"
 safe_link "$DOTFILES_DIR/configs/tmux/.tmux.conf"  "$HOME/.tmux.conf"
 
 # =============================================================================
-# ghostty
+# kitty
 # =============================================================================
 
-safe_link "$DOTFILES_DIR/configs/ghostty/config.ghostty"   "$HOME/.config/ghostty/config"
+safe_link "$DOTFILES_DIR/configs/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
 
 # =============================================================================
 # zed
