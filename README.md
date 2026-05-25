@@ -36,3 +36,5 @@ bash install.sh
 ```bash
 bash uninstall.sh
 ```
+
+# Testing
