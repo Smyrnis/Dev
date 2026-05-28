@@ -1,40 +1,24 @@
-# dotfiles
+# My Dev files
 
-## Install
+The core thing for this is to have a fast style of getting repos and initializing dev environments.
 
-Install directly with `curl`:
+the install scripts are the actuall scripts that i will run to set up my dev environment.
+The dev_install.sh script is the main script that i will run to set up my dev environment.
+The starting.sh script is the one that will download the main things for an os examples: update, download git e.t.c.
+The extra.sh script is the one that will install extra things like docker, kubernetes e.t.c.
+The applecations.sh script is the one that will install applications like zed, dbeaver, localsent, sourcegit e.t.c.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/Smyrnis/dev/main/install.sh | bash
-```
+The operating systems that i want to support are:
+Ubuntu( ^26.04 LTS).
+Arch(Hyprland).
 
-Or clone the repo and run the installer:
+I also want to get through the workflows the git repos that my account have.
+And write them to them to the repos.db
 
-```bash
-git clone https://github.com/Smyrnis/dev.git ~/dev
-cd ~/dev
-bash install.sh
-```
+- The check_for_new_repos.yml is the workflow that check is there are new repos.
+- The get_repos.yml is the workflow that gets the repos ssh and html paths.
+- The write_repo_paths.yml is the workflow that writes the repo paths to the repos.db.
 
-## Optional Extras
+For writing the config files i want to use the initialize_conf.sh script.
 
-Extras are disabled by default. To install them, uncomment these lines in `install.sh`:
-
-```bash
-# log "Installing extras..."
-# bash "$DOTFILES_DIR/packages/extras.sh" "$DISTRO"
-```
-
-Then run:
-
-```bash
-bash install.sh
-```
-
-## Uninstall
-
-```bash
-bash uninstall.sh
-```
-
-# Testing
+And just for backfall reasons i want to have a check for the paths through the path_finder.sh script.
