@@ -1,0 +1,61 @@
+name: Get Repos
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    outputs:
+      repos_json:
+        description: "JSON array of repos with name, ssh_url, html_url"
+        value: ${{ jobs.get-repos.outputs.repos_json }}
+
+jobs:
+  get-repos:
+    runs-on: ubuntu-latest
+
+    outputs:
+      repos_json: ${{ steps.fetch.outputs.repos_json }}
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch repos from GitHub API
+        id: fetch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          page=1
+          all_repos="[]"
+
+          while true; do
+            response=$(curl -fsSL \
+              -H "Authorization: Bearer $GITHUB_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/user/repos?per_page=100&page=${page}&affiliation=owner")
+
+            count=$(echo "$response" | jq 'length')
+            [ "$count" -eq 0 ] && break
+            all_repos=$(echo "$all_repos $response" | jq -s 'add')
+            page=$((page + 1))
+          done
+
+          total=$(echo "$all_repos" | jq 'length')
+          echo "Fetched $total repos."
+
+          # Store compact JSON as output (GitHub limits output size)
+          compact=$(echo "$all_repos" | jq -c '[.[] | {name:.name, ssh_url:.ssh_url, html_url:.html_url}]')
+          echo "repos_json=$compact" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger write_repo_paths workflow
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -fsSL -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/write_repo_paths.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "Triggered write_repo_paths workflow."
