@@ -1,5 +1,5 @@
 {
-  "files.autoSave": "onFocusChange",
+  "files.autoSave": "afterDelay",
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
   "files.hotExit": "onExitAndWindowClose",
@@ -50,11 +50,11 @@
   "editor.find.addExtraSpaceOnTop": false,
   "diffEditor.ignoreTrimWhitespace": false,
 
-  "editor.fontFamily": "monospace",
+  "editor.fontFamily": "FreeMono",
   "editor.fontSize": 16,
-  "editor.fontWeight": "normal",
+  "editor.fontWeight": "bold",
   "editor.fontLigatures": false,
-  "editor.lineHeight": 22,
+  "editor.lineHeight": 19,
   "editor.letterSpacing": 0,
   "editor.wordWrap": "on",
   "editor.minimap.enabled": false,
@@ -287,5 +287,6 @@
   "enableMultiLinePasteWarning": "never",
   "defaultProfile.linux": "bash",
   "asyncTokenization": true,
-  "chat.disableAIFeatures": true
+  "chat.disableAIFeatures": true,
+  "git.confirmSync": false
 }
