@@ -79,6 +79,7 @@ To make some of this languages to work , and a lot of their packages, other lib 
 ## Custome packages that get installed 
 
 - kitty config file.
+- vscode settings.json.
 
 ## Ubuntu packages
 

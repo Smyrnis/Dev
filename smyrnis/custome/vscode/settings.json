@@ -1,0 +1,260 @@
+{
+  "files.autoSave": "onFocusChange",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.hotExit": "onExitAndWindowClose",
+  "files.useExperimentalFileWatcher": true,
+  "files.autoGuessEncoding": false,
+  "files.simpleDialog.enable": true,
+  "files.exclude": {
+    "**/.git": true,
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true
+  },
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/.next/**": true,
+    "**/out/**": true
+  },
+  "files.associations": {
+    "*.env*": "dotenv",
+    "*.conf": "ini",
+    "Dockerfile*": "dockerfile"
+  },
+
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.git": true
+  },
+  "search.followSymlinks": false,
+
+  "explorer.confirmDelete": true,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.decorations.badges": true,
+  "explorer.decorations.colors": true,
+  "explorer.compactFolders": false,
+  "explorer.autoReveal": true,
+
+  "security.workspace.trust.enabled": false,
+
+  "editor.accessibilitySupport": "off",
+  "editor.emptySelectionClipboard": true,
+  "editor.multiCursorModifier": "alt",
+  "editor.find.addExtraSpaceOnTop": false,
+  "diffEditor.ignoreTrimWhitespace": false,
+
+  "editor.fontFamily": "monospace",
+  "editor.fontSize": 16,
+  "editor.fontWeight": "normal",
+  "editor.fontLigatures": false,
+  "editor.lineHeight": 22,
+  "editor.letterSpacing": 0,
+  "editor.wordWrap": "on",
+  "editor.minimap.enabled": false,
+  "editor.renderWhitespace": "selection",
+  "editor.renderLineHighlight": "line",
+  "editor.scrollBeyondLastLine": false,
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": true,
+  "editor.bracketPairColorization.enabled": false,
+  "editor.guides.bracketPairs": false,
+  "editor.guides.indentation": true,
+  "editor.autoIndentOnPaste": true,
+  "editor.snippetSuggestions": "top",
+
+  "editor.smoothScrolling": false,
+  "editor.cursorBlinking": "solid",
+  "editor.cursorStyle": "line",
+  "editor.cursorSmoothCaretAnimation": "off",
+  "editor.mouseWheelZoom": false,
+  "editor.occurrencesHighlight": "off",
+  "editor.selectionHighlight": false,
+  "editor.hover.delay": 250,
+  "editor.quickSuggestionsDelay": 10,
+  "editor.suggestOnTriggerCharacters": true,
+  "editor.parameterHints.enabled": false,
+  "editor.semanticHighlighting.enabled": false,
+  "editor.folding": true,
+  "editor.foldingHighlight": false,
+  "editor.linkedEditing": false,
+  "editor.formatOnSave": false,
+  "editor.formatOnPaste": false,
+  "editor.stickyScroll.enabled": false,
+  "editor.lightbulb.enabled": "off",
+  "editor.unicodeHighlight.ambiguousCharacters": false,
+  "editor.unicodeHighlight.invisibleCharacters": false,
+  "editor.wordBasedSuggestions": "off",
+
+  "breadcrumbs.enabled": true,
+  "breadcrumbs.filePath": "on",
+  "breadcrumbs.symbolPath": "off",
+  "breadcrumbs.icons": false,
+
+  "window.commandCenter": false,
+  "window.titleBarStyle": "custom",
+  "window.title": "${activeRepositoryName}(${activeRepositoryBranchName})",
+  "window.restoreWindows": "none",
+  "window.menuBarVisibility": "compact",
+
+  "workbench.colorTheme": "Dark Modern",
+  "workbench.iconTheme": "vsc-jetbrains-icons-enhanced",
+  "workbench.productIconTheme": "vsc-plus-minus-folding-icons",
+  "workbench.tree.renderIndentGuides": "none",
+  "workbench.tree.indent": 12,
+  "workbench.activityBar.location": "top",
+  "workbench.layoutControl.enabled": false,
+  "workbench.sideBar.location": "left",
+  "workbench.secondarySideBar.defaultVisibility": "visible",
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.showTabs": "multiple",
+  "workbench.editor.tabSizing": "shrink",
+  "workbench.editor.labelFormat": "short",
+  "workbench.editor.decorations.badges": false,
+  "workbench.editor.decorations.colors": false,
+  "workbench.editor.highlightModifiedTabs": false,
+  "workbench.editor.revealIfOpen": true,
+  "workbench.editor.closeOnFileDelete": true,
+  "workbench.editor.pinnedTabsOnSeparateRow": true,
+  "workbench.editor.limit.enabled": true,
+  "workbench.editor.limit.value": 10,
+  "workbench.list.smoothScrolling": false,
+  "workbench.startupEditor": "none",
+  "workbench.enableExperiments": false,
+  "workbench.settings.enableNaturalLanguageSearch": false,
+  "workbench.reduceMotion": "on",
+  "workbench.statusBar.visible": true,
+  "workbench.tips.enabled": false,
+  "workbench.browser.searchEngine": "google",
+
+  "workbench.colorCustomizations": {
+    "editor.background": "#1C1C1C",
+    "editor.foreground": "#dbdbdb",
+    "editor.lineHighlightBackground": "#262626",
+    "editor.lineHighlightBorder": "#00000000",
+    "editor.selectionBackground": "#4a64d666",
+    "editor.selectionForeground": "#000000",
+    "editorCursor.foreground": "#ffffff",
+    "editorLineNumber.foreground": "#6E6E6E",
+    "editorLineNumber.activeForeground": "#dbdbdb",
+    "editorIndentGuide.background1": "#595959",
+    "editorIndentGuide.activeBackground1": "#595959",
+    "editorWhitespace.foreground": "#595959",
+    "editorBracketMatch.background": "#00000000",
+    "editorBracketMatch.border": "#00000000",
+    "editorGutter.background": "#1C1C1C",
+    "editorGutter.addedBackground": "#75C075",
+    "editorGutter.deletedBackground": "#FF7E7E",
+    "editorGutter.modifiedBackground": "#A46FA4",
+    "diffEditor.insertedTextBackground": "#75C07533",
+    "diffEditor.removedTextBackground": "#FF7E7E33",
+    "sideBar.background": "#1C1C1C",
+    "sideBar.foreground": "#dbdbdb",
+    "activityBar.background": "#1C1C1C",
+    "activityBar.foreground": "#dbdbdb",
+    "statusBar.background": "#1C1C1C",
+    "statusBar.foreground": "#dbdbdb",
+    "statusBar.border": "#00000000",
+    "titleBar.activeBackground": "#1C1C1C",
+    "titleBar.activeForeground": "#dbdbdb",
+    "titleBar.border": "#00000000",
+    "tab.activeBackground": "#262626",
+    "tab.inactiveBackground": "#1C1C1C",
+    "tab.activeBorderTop": "#00000000",
+    "editorWidget.background": "#262626",
+    "editorHoverWidget.background": "#262626",
+    "terminal.background": "#1C1C1C",
+    "terminal.foreground": "#dbdbdb"
+  },
+
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": ["comment", "comment.line", "comment.block"],
+        "settings": { "foreground": "#ADADAD" }
+      },
+      {
+        "scope": ["keyword", "keyword.control", "storage.modifier"],
+        "settings": { "foreground": "#BF6069", "fontStyle": "bold" }
+      },
+      {
+        "scope": ["string", "string.quoted", "punctuation.definition.string"],
+        "settings": { "foreground": "#6BB37C" }
+      },
+      {
+        "scope": ["constant.numeric"],
+        "settings": { "foreground": "#8AD1FF" }
+      },
+      {
+        "scope": ["storage.type", "entity.name.type", "entity.name.class", "support.type", "support.class"],
+        "settings": { "foreground": "#50AAB3" }
+      },
+      {
+        "scope": ["entity.name.function", "support.function"],
+        "settings": { "foreground": "#cc8ad4" }
+      },
+      {
+        "scope": ["variable.parameter"],
+        "settings": { "foreground": "#23B0E6" }
+      },
+      {
+        "scope": ["entity.name.tag"],
+        "settings": { "foreground": "#80B8FF" }
+      },
+      {
+        "scope": ["entity.other.attribute-name"],
+        "settings": { "foreground": "#85C6CC" }
+      },
+      {
+        "scope": ["keyword.control.import", "keyword.control.directive", "meta.preprocessor"],
+        "settings": { "foreground": "#45BDE6" }
+      },
+      {
+        "scope": ["variable", "variable.other"],
+        "settings": { "foreground": "#dbdbdb" }
+      },
+      {
+        "scope": ["keyword.operator"],
+        "settings": { "foreground": "#dbdbdb" }
+      },
+      {
+        "scope": ["entity.name.label"],
+        "settings": { "foreground": "#dbdbdb", "fontStyle": "bold" }
+      }
+    ]
+  },
+
+  "terminal.integrated.fontFamily": "monospace",
+  "terminal.integrated.fontSize": 13,
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.smoothScrolling": false,
+  "terminal.integrated.gpuAcceleration": "on",
+  "terminal.integrated.copyOnSelection": true,
+
+  "git.autofetch": false,
+  "git.autorefresh": true,
+  "git.decorations.enabled": true,
+  "git.blame.editorDecoration.enabled": true,
+  "scm.diffDecorationsGutterWidth": 1,
+
+  "telemetry.telemetryLevel": "off",
+  "update.mode": "manual",
+  "extensions.autoUpdate": "off",
+  "extensions.autoCheckUpdates": false,
+  "extensions.ignoreRecommendations": true,
+
+  "json.schemaDownload.enable": false,
+  "npm.fetchOnlinePackageInfo": true,
+  "mouseBackForwardToNavigate": true,
+  "enableMultiLinePasteWarning": "never",
+  "defaultProfile.linux": "bash",
+  "asyncTokenization": true,
+  "chat.disableAIFeatures": true
+}

@@ -38,3 +38,4 @@ link() {
 }
 
 link "$ROOT_DIR/smyrnis/custome/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
+link "$ROOT_DIR/smyrnis/custome/vscode/settings.json" "$HOME/.config/Code/User/settings.json"
