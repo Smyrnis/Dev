@@ -1,24 +1,91 @@
-# My Dev files
+# Giannis Smyrnis
 
-The core thing for this is to have a fast style of getting repos and initializing dev environments.
+This is the personal repo that autoinstalls my dev env for ubuntu machines.
+The purpose of this is to make my fucking life a little bit easier.
 
-the install scripts are the actuall scripts that i will run to set up my dev environment.
-The dev_install.sh script is the main script that i will run to set up my dev environment.
-The starting.sh script is the one that will download the main things for an os examples: update, download git e.t.c.
-The extra.sh script is the one that will install extra things like docker, kubernetes e.t.c.
-The applecations.sh script is the one that will install applications like zed, dbeaver, localsent, sourcegit e.t.c.
+Also the install process is for dumbfucks, that is why it has graphical , and choosing.
 
-The operating systems that i want to support are:
-Ubuntu( ^26.04 LTS).
-Arch(Hyprland).
+Most of the apps and the languages except go, localsend, GIMP and Steam is installed via apt, or source.
 
-I also want to get through the workflows the git repos that my account have.
-And write them to them to the repos.db
+## The basic tool:
 
-- The check_for_new_repos.yml is the workflow that check is there are new repos.
-- The get_repos.yml is the workflow that gets the repos ssh and html paths.
-- The write_repo_paths.yml is the workflow that writes the repo paths to the repos.db.
+- git
+- curl
+- wget
+- gnupg
+- unzip
+- zip
+- build-essential, which installs:
+  - gcc
+  - g++
+  - make
+  - libc6-dev
+  - dpkg-dev
 
-For writing the config files i want to use the initialize_conf.sh script.
+## Video tool:
 
-And just for backfall reasons i want to have a check for the paths through the path_finder.sh script.
+- vlc
+
+## Image manipulator:
+
+- GIMP (optional install (snap))
+
+## Games
+
+- Steam (optional install (snap))
+
+## Browser
+
+- google-chrome
+
+## Web server
+
+- apache2
+
+## The application : 
+
+- vscode
+- sourcegit
+- dbeaver
+- localsend
+- kitty
+- spotify
+- htop
+
+## The language :
+
+- rust
+- go (snap)
+- python3
+- node.js
+
+To make some of this languages to work , and a lot of their packages, other lib and c-make packages need to be installed.
+
+## Database:
+
+- mariadb
+- postgres
+- sqlite3
+- redis-server
+
+## The llm provider : 
+
+- claude cli
+
+## Containers:
+
+- docker
+
+## Custome packages that get installed 
+
+- kitty config file.
+
+## Ubuntu packages
+
+- extentions
+- tweaks
+
+
+### TL;DR
+
+With these packages come also the dependencies that they need.
