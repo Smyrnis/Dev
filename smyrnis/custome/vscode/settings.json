@@ -50,14 +50,14 @@
   "editor.find.addExtraSpaceOnTop": false,
   "diffEditor.ignoreTrimWhitespace": false,
 
-  "editor.fontFamily": "FreeMono",
-  "editor.fontSize": 16,
-  "editor.fontWeight": "bold",
+  "editor.fontFamily": "Noto Mono",
+  "editor.fontSize": 14,
+  "editor.fontWeight": "normal",
   "editor.fontLigatures": false,
-  "editor.lineHeight": 19,
+  "editor.lineHeight": 17,
   "editor.letterSpacing": 0,
   "editor.wordWrap": "on",
-  "editor.minimap.enabled": false,
+  "editor.minimap.enabled": true,
   "editor.renderWhitespace": "selection",
   "editor.renderLineHighlight": "line",
   "editor.scrollBeyondLastLine": false,
@@ -70,11 +70,11 @@
   "editor.autoIndentOnPaste": true,
   "editor.snippetSuggestions": "top",
 
-  "editor.smoothScrolling": true,
+  "editor.smoothScrolling": false,
   "editor.cursorBlinking": "smooth",
   "editor.cursorStyle": "line",
-  "editor.cursorSmoothCaretAnimation": "on",
-  "editor.mouseWheelZoom": false,
+  "editor.cursorSmoothCaretAnimation": "off",
+  "editor.mouseWheelZoom": true,
   "editor.occurrencesHighlight": "off",
   "editor.selectionHighlight": false,
   "editor.hover.delay": 250,
@@ -103,8 +103,6 @@
   "window.title": "${activeRepositoryName}(${activeRepositoryBranchName})",
   "window.restoreWindows": "none",
   "window.menuBarVisibility": "compact",
-
-  "workbench.colorTheme": "Dark Modern",
   "workbench.iconTheme": "vsc-jetbrains-icons-enhanced",
   "workbench.productIconTheme": "vsc-plus-minus-folding-icons",
   "workbench.tree.renderIndentGuides": "none",
@@ -113,7 +111,7 @@
   "workbench.layoutControl.enabled": false,
   "workbench.sideBar.location": "left",
   "workbench.secondarySideBar.defaultVisibility": "visible",
-  "workbench.editor.enablePreview": false,
+  "workbench.editor.enablePreview": true,
   "workbench.editor.showTabs": "multiple",
   "workbench.editor.tabSizing": "shrink",
   "workbench.editor.labelFormat": "short",
@@ -125,7 +123,7 @@
   "workbench.editor.pinnedTabsOnSeparateRow": true,
   "workbench.editor.limit.enabled": true,
   "workbench.editor.limit.value": 10,
-  "workbench.list.smoothScrolling": true,
+  "workbench.list.smoothScrolling": false,
   "workbench.startupEditor": "none",
   "workbench.enableExperiments": false,
   "workbench.settings.enableNaturalLanguageSearch": false,
@@ -134,115 +132,19 @@
   "workbench.tips.enabled": false,
   "workbench.browser.searchEngine": "google",
 
-  "workbench.colorCustomizations": {
-    "editor.background": "#1C1C1C",
-    "editor.foreground": "#dbdbdb",
-    "editor.lineHighlightBackground": "#262626",
-    "editor.lineHighlightBorder": "#00000000",
-    "editor.selectionBackground": "#4a64d666",
-    "editor.selectionForeground": "#000000",
-    "editorCursor.foreground": "#ffffff",
-    "editorLineNumber.foreground": "#6E6E6E",
-    "editorLineNumber.activeForeground": "#dbdbdb",
-    "editorIndentGuide.background1": "#595959",
-    "editorIndentGuide.activeBackground1": "#595959",
-    "editorWhitespace.foreground": "#595959",
-    "editorBracketMatch.background": "#00000000",
-    "editorBracketMatch.border": "#00000000",
-    "editorGutter.background": "#1C1C1C",
-    "editorGutter.addedBackground": "#75C075",
-    "editorGutter.deletedBackground": "#FF7E7E",
-    "editorGutter.modifiedBackground": "#A46FA4",
-    "diffEditor.insertedTextBackground": "#75C07533",
-    "diffEditor.removedTextBackground": "#FF7E7E33",
-    "sideBar.background": "#1C1C1C",
-    "sideBar.foreground": "#dbdbdb",
-    "activityBar.background": "#1C1C1C",
-    "activityBar.foreground": "#dbdbdb",
-    "statusBar.background": "#1C1C1C",
-    "statusBar.foreground": "#dbdbdb",
-    "statusBar.border": "#00000000",
-    "titleBar.activeBackground": "#1C1C1C",
-    "titleBar.activeForeground": "#dbdbdb",
-    "titleBar.border": "#00000000",
-    "tab.activeBackground": "#262626",
-    "tab.inactiveBackground": "#1C1C1C",
-    "tab.activeBorderTop": "#00000000",
-    "editorWidget.background": "#262626",
-    "editorHoverWidget.background": "#262626",
-    "terminal.background": "#1C1C1C",
-    "terminal.foreground": "#dbdbdb"
-  },
 
-  "editor.tokenColorCustomizations": {
-    "textMateRules": [
-      {
-        "scope": ["comment", "comment.line", "comment.block"],
-        "settings": { "foreground": "#ADADAD" }
-      },
-      {
-        "scope": ["keyword", "keyword.control", "storage.modifier"],
-        "settings": { "foreground": "#BF6069", "fontStyle": "bold" }
-      },
-      {
-        "scope": ["string", "string.quoted", "punctuation.definition.string"],
-        "settings": { "foreground": "#6BB37C" }
-      },
-      {
-        "scope": ["constant.numeric"],
-        "settings": { "foreground": "#8AD1FF" }
-      },
-      {
-        "scope": ["storage.type", "entity.name.type", "entity.name.class", "support.type", "support.class"],
-        "settings": { "foreground": "#50AAB3" }
-      },
-      {
-        "scope": ["entity.name.function", "support.function"],
-        "settings": { "foreground": "#cc8ad4" }
-      },
-      {
-        "scope": ["variable.parameter"],
-        "settings": { "foreground": "#23B0E6" }
-      },
-      {
-        "scope": ["entity.name.tag"],
-        "settings": { "foreground": "#80B8FF" }
-      },
-      {
-        "scope": ["entity.other.attribute-name"],
-        "settings": { "foreground": "#85C6CC" }
-      },
-      {
-        "scope": ["keyword.control.import", "keyword.control.directive", "meta.preprocessor"],
-        "settings": { "foreground": "#45BDE6" }
-      },
-      {
-        "scope": ["variable", "variable.other"],
-        "settings": { "foreground": "#dbdbdb" }
-      },
-      {
-        "scope": ["keyword.operator"],
-        "settings": { "foreground": "#dbdbdb" }
-      },
-      {
-        "scope": ["entity.name.label"],
-        "settings": { "foreground": "#dbdbdb", "fontStyle": "bold" }
-      }
-    ]
-  },
-
-  "terminal.integrated.fontFamily": "FreeMono",
-  "terminal.integrated.fontSize": 16,
+  "terminal.integrated.fontFamily": "Noto Mono",
+  "terminal.integrated.fontSize": 14,
   "terminal.integrated.fontWeight": "bold",
   "terminal.integrated.cursorBlinking": true,
-  "terminal.integrated.smoothScrolling": true,
+  "terminal.integrated.smoothScrolling": false,
   "terminal.integrated.gpuAcceleration": "on",
   "terminal.integrated.copyOnSelection": true,
 
   "git.autofetch": false,
   "git.autorefresh": true,
   "git.decorations.enabled": true,
-  "git.blame.editorDecoration.enabled": true,
+  "git.blame.editorDecoration.enabled": false,
   "scm.diffDecorationsGutterWidth": 1,
 
   "remote.SSH.remotePlatform": {},
@@ -289,5 +191,7 @@
   "defaultProfile.linux": "bash",
   "asyncTokenization": true,
   "chat.disableAIFeatures": true,
-  "git.confirmSync": false
+  "git.confirmSync": false,
+  "git.blame.statusBarItem.enabled": false,
+  "workbench.colorTheme": "Dark Modern"
 }
