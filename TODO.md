@@ -1,0 +1,1 @@
+- refactor everything from the ground up , for ubuntu AND arch _ hyprland .
