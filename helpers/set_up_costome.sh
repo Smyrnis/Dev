@@ -1,11 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# set_up_costome.sh - This is the file that adds the customes to the correct
-#                      path. Symlinks everything under smyrnis/custome/ into
-#                      its real config location, backing up anything real
-#                      that's already there.
-# Author: Giannis Smyrnis
-# ==============================================================================
+
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,8 +9,6 @@ log() {
   echo "[set_up_costome] $*"
 }
 
-# link <src> <dst> - symlinks src at dst, backing up a pre-existing real
-# file/dir at dst to dst.bak first. No-ops if dst already points at src.
 link() {
   local src="$1"
   local dst="$2"

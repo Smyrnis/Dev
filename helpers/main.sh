@@ -1,11 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# main.sh - This is the file where all of the main things to run all of the
-#           bash scripts. Shared helpers (log, apt_install, snap_install) plus
-#           the top-level orchestrator that runs the visual chooser and
-#           dispatches to each selected smyrnis/<category>/install_*.sh.
-# Author: Giannis Smyrnis
-# ==============================================================================
+
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -17,9 +11,6 @@ log() {
   echo "[main] $*"
 }
 
-# apt_install <pkg> [pkg...] - runs `apt-get update` once per process, then
-# installs the given packages. Callers are expected to have already filtered
-# out anything that's installed.
 apt_install() {
   if [[ "$APT_UPDATED" -eq 0 ]]; then
     log "Updating apt package index..."
@@ -30,7 +21,6 @@ apt_install() {
   sudo apt-get install -y "$@"
 }
 
-# snap_install <name> [extra snap flags...] - skips if already installed.
 snap_install() {
   local name="$1"
   shift

@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# install.sh - This is the starting point for the install.
-# Author: Giannis Smyrnis
-# ==============================================================================
+
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 if [[ -r /etc/os-release ]]; then
-  # shellcheck source=/dev/null
   . /etc/os-release
 fi
 

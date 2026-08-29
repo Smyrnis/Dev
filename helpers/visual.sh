@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# visual.sh - The graphical, choosing part of the install. Shows a whiptail
-#             checklist of every category and prints the tags the user picked
-#             to stdout, for main.sh to dispatch.
-# Author: Giannis Smyrnis
-# ==============================================================================
+
 set -euo pipefail
 
 if ! command -v whiptail &>/dev/null; then

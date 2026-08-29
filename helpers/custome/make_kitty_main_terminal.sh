@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# make_kitty_main_terminal.sh - Registers kitty as an x-terminal-emulator
-#                                alternative and sets it as the default.
-# Author: Giannis Smyrnis
-# ==============================================================================
+
 set -euo pipefail
 
 log() {
