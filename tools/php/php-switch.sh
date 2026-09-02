@@ -1,1 +1,1 @@
-# This is the file for the php switcher
+# Switch php version . Php is for the fmp php packages.

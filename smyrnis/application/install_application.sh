@@ -1,9 +1,4 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# install_application.sh - The application: vscode, sourcegit, dbeaver,
-#                           localsend, kitty, spotify, htop.
-# Author: Giannis Smyrnis
-# ==============================================================================
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -58,8 +53,6 @@ install_localsend() {
   snap_install localsend
 }
 
-install_vscode
-install_apt_app sourcegit
 install_apt_app dbeaver dbeaver-ce
 install_apt_app kitty
 install_spotify

@@ -11,7 +11,7 @@ whiptail --title "Smyrnis Dev Env Installer" --checklist \
   "Space to toggle, Enter to confirm" 24 78 15 \
   basic       "Basic tools (git, curl, wget, gh, build-essential...)"  ON \
   video       "Video tool (vlc)"                                      ON \
-  application "Applications (vscode, sourcegit, dbeaver, kitty...)"   ON \
+  application "Applications (dbeaver, kitty...)"   ON \
   language    "Languages (rust, go, python3, node.js)"                ON \
   database    "Databases (mariadb, postgres, sqlite3, redis)"         ON \
   llm         "LLM provider (claude cli)"                             ON \

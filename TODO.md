@@ -1,1 +1,3 @@
 - refactor everything from the ground up , for ubuntu AND arch _ hyprland .
+- Move the script language to lua and as entry point have one bash script.
+- Add the pacman package manager only , no aur or paru for the arch. 
