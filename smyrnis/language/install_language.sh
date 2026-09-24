@@ -1,13 +1,9 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# install_language.sh - The language: rust, go (snap), python3, node.js.
-# Author: Giannis Smyrnis
-# ==============================================================================
+
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
-# shellcheck source=/dev/null
 source "$ROOT_DIR/helpers/main.sh"
 
 log() {
@@ -43,7 +39,18 @@ install_node() {
   apt_install nodejs npm
 }
 
+install_dotnet() {
+    if command -v dotnet &>/dev/null; then
+        log "dotnet already installed, skipping."
+        return
+    fi
+    log "Starting dotnet installation..."
+    apt_install dotnet-sdk-8.0
+}
+
 install_rust
 install_go
 install_python3
 install_node
+# TODO: make dotnet optional
+install_dotnet
