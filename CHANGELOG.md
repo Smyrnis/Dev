@@ -13,3 +13,5 @@
     - scrollback
     - tabs
     - window
+## [0.2.0] - 2026- Removed tools dir
+- Removed tools dir as it was not needed anymore
