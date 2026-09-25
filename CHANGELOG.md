@@ -15,3 +15,6 @@
     - window
 ## [0.2.0] - 2026- Removed tools dir
 - Removed tools dir as it was not needed anymore
+
+## [0.2.1] - 2026- Added LICENSE
+- Added LICENSE file
