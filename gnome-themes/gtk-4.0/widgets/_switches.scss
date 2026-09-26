@@ -1,0 +1,64 @@
+/**********
+ * Switch *
+ **********/
+// Drawn in CSS like Ubuntu's default Yaru theme: rounded trough + round slider.
+switch {
+  outline-offset: -4px;
+  border: 1px solid $borders_color;
+  border-radius: 14px;
+  color: $fg_color;
+  background-color: darken($bg_color, 3%);
+  transition: $button_transition;
+
+  &:checked {
+    border-color: darken($selected_bg_color, 10%);
+    background-color: $selected_bg_color;
+    color: $selected_fg_color;
+  }
+
+  &:disabled {
+    border-color: $insensitive_borders_color;
+    background-color: $insensitive_bg_color;
+    color: $insensitive_fg_color;
+  }
+
+  &:backdrop {
+    transition: $backdrop_transition;
+    border-color: $backdrop_borders_color;
+    background-color: $backdrop_bg_color;
+
+    &:checked { background-color: $backdrop_selected_bg_color; }
+    &:disabled { background-color: $insensitive_bg_color; }
+  }
+
+  // Handle
+  slider {
+    margin: -1px;
+    min-width: 24px;
+    min-height: 24px;
+    border: 1px solid $borders_color;
+    border-radius: 50%;
+    background-clip: padding-box;
+    background-color: #fcfcfc;
+    background-image: none;
+    box-shadow: 0 1px 2px transparentize(black, 0.8);
+    transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  &:hover slider { background-color: white; }
+  &:checked slider { border-color: darken($selected_bg_color, 10%); }
+
+  &:disabled slider {
+    border-color: $insensitive_borders_color;
+    background-color: mix($insensitive_bg_color, white, 60%);
+    box-shadow: none;
+  }
+
+  &:backdrop slider {
+    border-color: $backdrop_borders_color;
+    box-shadow: none;
+  }
+
+  // the I / O labels are only meant for the high-contrast theme
+  image { color: transparent; }
+}

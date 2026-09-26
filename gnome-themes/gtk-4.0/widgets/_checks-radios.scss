@@ -1,0 +1,126 @@
+/*************************
+ * Check and Radio Items *
+ *************************/
+// Drawn in CSS like Ubuntu's default Yaru theme; only the check / bullet / dash
+// marks are images (Yaru's symbolic assets, recolored with `color`).
+
+@function _mark($name) {
+  @return -gtk-recolor(url("../assets/#{$name}-symbolic.svg"));
+}
+
+checkbutton.text-button, radiobutton.text-button {
+  // this is for a nice focus on check and radios text
+  padding: 2px 0;
+  outline-offset: 0;
+
+  label:not(:only-child) {
+    &:first-child { margin-left: 4px; }
+    &:last-child { margin-right: 4px; }
+  }
+}
+
+check,
+radio {
+  margin: 0 4px;
+  min-height: 14px;
+  min-width: 14px;
+  border: 1px solid $borders_color;
+  background-clip: padding-box;
+  background-color: $base_color;
+  background-image: none;
+  color: $selected_fg_color;
+  box-shadow: none;
+  -gtk-icon-source: none;
+  -gtk-icon-shadow: none;
+  transition: $button_transition;
+
+  &:only-child { margin: 0; }
+
+  popover & {
+    &.left:dir(rtl) { margin-left: 0; margin-right: 12px; }
+    &.right:dir(ltr) { margin-left: 12px; margin-right: 0; }
+  }
+
+  &:hover { border-color: $selected_bg_color; }
+  &:active { background-color: darken($base_color, 3%); }
+
+  &:checked,
+  &:indeterminate {
+    border-color: $selected_bg_color;
+    background-color: $selected_bg_color;
+
+    &:hover { background-color: lighten($selected_bg_color, 5%); }
+    &:active { background-color: darken($selected_bg_color, 5%); }
+  }
+
+  &:backdrop {
+    transition: $backdrop_transition;
+    border-color: $backdrop_borders_color;
+    background-color: $backdrop_base_color;
+
+    &:checked,
+    &:indeterminate {
+      border-color: $backdrop_selected_bg_color;
+      background-color: $backdrop_selected_bg_color;
+      color: $backdrop_selected_fg_color;
+    }
+  }
+
+  &:disabled {
+    border-color: $insensitive_borders_color;
+    background-color: $insensitive_bg_color;
+    color: $insensitive_fg_color;
+
+    &:checked,
+    &:indeterminate { background-color: mix($selected_bg_color, $insensitive_bg_color, 40%); }
+  }
+
+  // on a selected row the accent fill would vanish, so invert it
+  row:selected & {
+    border-color: $selected_fg_color;
+
+    &:checked,
+    &:indeterminate {
+      background-color: $selected_fg_color;
+      color: $selected_bg_color;
+    }
+  }
+}
+
+check {
+  border-radius: 3px;
+
+  &:checked { -gtk-icon-source: _mark('check'); }
+  &:indeterminate { -gtk-icon-source: _mark('dash'); }
+}
+
+radio {
+  border-radius: 100%;
+
+  &:checked { -gtk-icon-source: _mark('bullet'); }
+  &:indeterminate { -gtk-icon-source: _mark('dash'); }
+}
+
+// selection-mode checks on content views (e.g. Photos, Documents)
+.view.content-view.check:not(list),
+.content-view:not(list) check {
+  margin: 4px;
+  min-width: 32px;
+  min-height: 32px;
+  border-width: 0;
+  border-radius: 5px;
+  color: transparent;
+  background-color: transparentize($bg_color, 0.3);
+  -gtk-icon-source: none;
+
+  &:hover, &:active { background-color: $selected_bg_color; }
+  &:backdrop { background-color: $backdrop_bg_color; }
+
+  &:checked {
+    color: $selected_fg_color;
+    background-color: $selected_bg_color;
+    -gtk-icon-source: -gtk-icontheme('object-select-symbolic');
+
+    &:backdrop { color: $backdrop_selected_fg_color; background-color: $backdrop_selected_bg_color; }
+  }
+}
