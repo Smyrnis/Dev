@@ -1,7 +1,0 @@
-@gnome        on   GNOME tools (Tweaks, User Themes extension)
-gnome        gnome-tweaks   apt:gnome-tweaks                        -
-gnome        user-themes    apt:gnome-shell-extensions              -
-
-@theme        on   Smyrnis GTK / GNOME Shell theme (build, link, enable)
-theme        sassc          apt:sassc                               -
-theme        smyrnis-theme  fn:smyrnis_theme                        -

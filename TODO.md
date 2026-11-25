@@ -1,8 +1,5 @@
-# TODO , changes that need to take place
+# Need to make. 
 
-## Refactoring for the shake of adding arch support
-- refactor everything from the ground up , for ubuntu AND arch _ hyprland .
-- Add the pacman package manager only , no aur or paru for the arch.
+Sto this repo from becoming a monorepo.
 
-## Language Codebase refactoring
-- Refactor the repo to a more forgiving language eg (Lua OR Python OR Go).
+I want each app , each tool to have each own download , and i want to make seperate downloads to all of them .
