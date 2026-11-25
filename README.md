@@ -25,8 +25,7 @@ at the end.
 
 ```sh
 ./desktop.sh gnome        # Ubuntu: GNOME Tweaks, User Themes extension, the Smyrnis theme
-./desktop.sh hyprland     # Arch: extras on top of archinstall's Hyprland profile + links hyprland/configs into ~/.config
-./desktop.sh hyprland -n  # dry run
+./desktop.sh gnome -n     # dry run
 ```
 
 Like `install.sh`, it shows the plan first and only continues after you type `yes`.
@@ -68,11 +67,11 @@ Methods:
 | Path | What it is |
 |---|---|
 | `install.sh` | main installer |
-| `desktop.sh` | GNOME / Hyprland installer |
+| `desktop.sh` | GNOME installer |
 | `packages.list`, `desktop/` | what gets installed |
 | `lib/` | the installer code; `lib/installers/` has one file per app that needs special steps |
-| `configs/` | personal configs (kitty) |
-| `hyprland/` | Hyprland configs |
+| `configs/` | personal configs (`bash/` is a plain copy of `.bashrc` / `.bash_aliases`, not linked) |
+| `emacs/` | Emacs config with its own `install.sh` |
 | `gnome-themes/` | GTK / GNOME Shell theme |
 
 ## Checking the scripts
