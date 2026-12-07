@@ -30,7 +30,7 @@ DEV_TOOLS=(
     rust
     rust-analyzer
     rust-src
-    base-level
+    base-devel
     clang
     lldb
     cmake
@@ -45,6 +45,11 @@ DEV_TOOLS=(
 
 OTHER_TOOLS=(
     wl-clipboard
+)
+
+FONTS=(
+    ttf-hack
+    ttf-jetbrains-mono-nerd
 )
 
 install_packages() {
@@ -79,6 +84,9 @@ install_packages "${DEV_TOOLS[@]}"
 
 echo "Installing other tools..."
 install_packages "${OTHER_TOOLS[@]}"
+
+echo "Installing fonts..."
+install_packages "${FONTS[@]}"
 
 echo "Pacman installtion completed."
 echo "Notes : "
