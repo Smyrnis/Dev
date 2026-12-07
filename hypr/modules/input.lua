@@ -16,7 +16,7 @@ hl.config({
         float_switch_override_focus = 1,
         
         sensitivity = 0,
-        accel_profile = "float",
+        accel_profile = "flat",
         
         touchpad = {
             natural_scroll = true,
@@ -26,7 +26,7 @@ hl.config({
         },
     },
     cursor = {
-        no_wraps = false,
+        no_warps = false,
         inactive_timeout = 5,
     },
 })

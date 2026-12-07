@@ -16,7 +16,6 @@ hl.config({
             range = 8,
             render_power = 2,
             sharp = false,
-            ignore_window = true,
             color = "rgba(0D0D0D99)",
             color_inactive = "rgba(0D0D0D55)",
             offset = { 0, 2 },

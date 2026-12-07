@@ -1,7 +1,8 @@
+
 -- Window Rules
 
--- Make all applications 
-h1.window_rule({
+-- Make all application windows floating
+hl.window_rule({
     name = "all-windows-floating",
     match = {
         class = ".*",
