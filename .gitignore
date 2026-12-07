@@ -1,18 +1,4 @@
-# Dependency directories
-gnome-themes/node_modules/
-# Sass
-gnome-themes/.sass-cache/
-gnome-themes/*.css.map
-
-gnome-themes/_gnome-shell/
-
-gnome-themes/*blue.*
-
-# Ignore editor files
-.vscode/
-.zed/
-.idea/
-gnome-themes/.zed
-
-# Ignore TODO
-TODO.md
+# Ignore editors
+.zed
+.idea
+.vscode

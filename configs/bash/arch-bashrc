@@ -12,6 +12,10 @@ HISTSIZE=1000
 HISTFILESIZE=2000
 shopt -s checkwinsize
 
+
+# Bind ctrl + backspace to kill whole word .
+bind '"\C-H": backward-kill-word'
+
 # Colored output & helpful aliases
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'

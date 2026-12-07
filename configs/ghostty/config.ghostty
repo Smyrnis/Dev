@@ -1,0 +1,65 @@
+
+# ==========================================
+# SMYRNIS GHOSTTY
+# ==========================================
+
+# Theme
+theme = "Harper"
+
+# Font
+font-size = 10
+
+# Cursor
+cursor-style = block
+cursor-style-blink = false
+cursor-color = #ffffff
+cursor-text = #000000
+# Shell integrations
+shell-integration-features = no-cursor
+# Window
+window-width = 120
+window-height = 36
+# Use kde/kwin window decoration
+window-save-state = always
+window-decoration = server
+gtk-titlebar = false
+gtk-wide-tabs = false
+gtk-toolbar-style = flat
+window-theme = system
+# Remove close confirmation dialog
+confirm-close-surface = false
+# Tabs 
+gtk-tabs-location = bottom
+gtk-wide-tabs = false
+gtk-toolbar-style = flat
+gtk-titlebar-style = native
+window-show-tab-bar = auto
+window-new-tab-position = end
+
+# ==========================================
+# NEOVIM KEYBINDINGS
+# ==========================================
+
+# Alt+1 through Alt+9 reserved for Neovim
+keybind = alt+1=unbind
+keybind = alt+2=unbind
+keybind = alt+3=unbind
+keybind = alt+4=unbind
+keybind = alt+5=unbind
+keybind = alt+6=unbind
+keybind = alt+7=unbind
+keybind = alt+8=unbind
+keybind = alt+9=unbind
+
+keybind = alt+digit_1=unbind
+keybind = alt+digit_2=unbind
+keybind = alt+digit_3=unbind
+keybind = alt+digit_4=unbind
+keybind = alt+digit_5=unbind
+keybind = alt+digit_6=unbind
+keybind = alt+digit_7=unbind
+keybind = alt+digit_8=unbind
+
+# Shift+Home / Shift+End reserved for Neovim
+keybind = shift+home=unbind
+keybind = shift+end=unbind

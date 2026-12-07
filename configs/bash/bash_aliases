@@ -1,17 +1,16 @@
-# Custome aliases.
-# Gets loaded to .bashrc
+# Custome aliases
+# Gets loaded to ~/.bashrc
 
-# Bash specific operations
+# bash specific operations
 alias clr='clear'
-# Path alias
+
+# Path and movement
 alias ..='cd ..'
 alias dev='cd /media/HDD/Running'
-# Git alias
+
+# Git
 alias gs='git status'
-alias ga='git add -A'
-alias gm='git commit -m'
-# Docker alias
-alias dc='docker compose'
-# Clanker alias
-alias cl='claude'
-alias qw='qwen3-coder'
+
+# Applications
+alias cl='claude' 
+alias code='ttt'
