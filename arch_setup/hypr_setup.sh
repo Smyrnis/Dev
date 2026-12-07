@@ -5,6 +5,8 @@ set -euo pipefail
 # Install required packages 
 sudo pacman -S --needed \
     mako \
+    waybar \
+    rofi \
     hyprlock \
     hypridle \
     grim \
