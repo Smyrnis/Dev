@@ -2,6 +2,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Install required packages 
+sudo pacman -S --needed \
+    mako \
+    hyprlock \
+    hypridle \
+    grim \
+    slurp \
+    wl-clipboard \
+    cliphist \
+    brightnessctl \
+    playerctl \
+    xdg-desktop-portal-hyprland \
+    hyprpolkitagent
+
 # Repository paths
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(dirname "$SCRIPT_DIR")"
