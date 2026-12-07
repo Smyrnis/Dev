@@ -1,0 +1,121 @@
+/* Smyrnis Dotfiles — Waybar Theme */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #0D0D0D;
+    color: #D7DED9;
+    border-bottom: 1px solid #29332C;
+}
+
+tooltip {
+    background-color: #151915;
+    color: #D7DED9;
+    border: 1px solid #29332C;
+    border-radius: 0;
+}
+
+tooltip label {
+    color: #D7DED9;
+}
+
+/* Workspaces */
+#workspaces {
+    background-color: #0D0D0D;
+    margin: 0;
+    padding: 0;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #858D87;
+    background-color: transparent;
+    border-right: 1px solid #29332C;
+}
+
+#workspaces button:hover {
+    background-color: #151915;
+    color: #D7DED9;
+}
+
+#workspaces button.active {
+    background-color: #151915;
+    color: #7CDB9B;
+    box-shadow: inset 0 -2px 0 #7CDB9B;
+}
+
+#workspaces button.urgent {
+    background-color: #7CDB9B;
+    color: #0D0D0D;
+}
+
+/* Active Window Title */
+#window {
+    padding: 0 12px;
+    color: #D7DED9;
+    background-color: transparent;
+}
+
+window#waybar.empty #window {
+    color: #858D87;
+}
+
+/* Center Clock */
+#clock {
+    padding: 0 14px;
+    color: #D7DED9;
+    background-color: #151915;
+    border-left: 1px solid #29332C;
+    border-right: 1px solid #29332C;
+    font-weight: 600;
+}
+
+/* Right Status Modules */
+#language,
+#cpu,
+#memory,
+#network,
+#pulseaudio,
+#tray {
+    padding: 0 11px;
+    color: #D7DED9;
+    background-color: #0D0D0D;
+    border-left: 1px solid #29332C;
+}
+
+#language {
+    color: #7CDB9B;
+    font-weight: 600;
+}
+
+#cpu:hover,
+#memory:hover,
+#network:hover,
+#pulseaudio:hover {
+    background-color: #151915;
+    color: #7CDB9B;
+}
+
+#network.disconnected,
+#pulseaudio.muted {
+    color: #858D87;
+}
+
+#tray {
+    background-color: #151915;
+    padding: 0 10px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}

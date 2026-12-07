@@ -1,0 +1,103 @@
+/* Smyrnis Dotfiles — Rofi Theme */
+
+* {
+    bg:          #0D0D0D;
+    bg-alt:      #151915;
+    accent:      #7CDB9B;
+    fg:          #D7DED9;
+    fg-muted:    #858D87;
+    border-col:  #29332C;
+
+    background-color: transparent;
+    text-color:       @fg;
+    margin:           0px;
+    padding:          0px;
+    spacing:          0px;
+}
+
+window {
+    width:            560px;
+    background-color: @bg;
+    border:           1px solid;
+    border-color:     @accent;
+    border-radius:    0px;
+    padding:          12px;
+}
+
+mainbox {
+    spacing: 10px;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border:           1px solid;
+    border-color:     @border-col;
+    padding:          8px 10px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+    font:       "JetBrainsMono Nerd Font Bold 10.5";
+}
+
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @fg-muted;
+    text-color:        @fg;
+    cursor:            text;
+}
+
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: true;
+    scrollbar:    false;
+    spacing:      2px;
+}
+
+element {
+    padding:       7px 10px;
+    spacing:       10px;
+    border-radius: 0px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color:       @bg;
+}
+
+element-icon {
+    size:             18px;
+    vertical-align:   0.5;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color:     inherit;
+}
+
+mode-switcher {
+    spacing: 6px;
+}
+
+button {
+    padding:          6px 10px;
+    background-color: @bg-alt;
+    border:           1px solid;
+    border-color:     @border-col;
+    text-color:       @fg-muted;
+}
+
+button selected {
+    background-color: @bg-alt;
+    border-color:     @accent;
+    text-color:       @accent;
+}

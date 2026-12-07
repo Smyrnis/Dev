@@ -1,0 +1,21 @@
+# Smyrnis Dotfiles — Mako Notification Daemon
+
+font=JetBrainsMono Nerd Font 10
+background-color=#0D0D0D
+text-color=#D7DED9
+border-color=#29332C
+border-size=1
+border-radius=0
+padding=12
+margin=12
+width=340
+height=120
+default-timeout=5000
+icons=1
+max-icon-size=32
+layer=overlay
+anchor=top-right
+
+[urgency=high]
+border-color=#7CDB9B
+default-timeout=0

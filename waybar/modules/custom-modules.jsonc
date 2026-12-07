@@ -1,0 +1,7 @@
+{
+    "custom/seperator": {
+        "format": "|",
+        "interval": "once",
+        "tooltip": false
+    }
+}

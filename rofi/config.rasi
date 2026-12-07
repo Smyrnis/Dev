@@ -1,0 +1,25 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    font: "JetBrainsMono Nerd Font 10.5";
+
+    display-drun: "APPS";
+    display-run: "RUN";
+    display-window: "WIN";
+
+    drun-display-format: "{name}";
+    window-format: "{w}  {c} — {t}";
+
+    terminal: "ghostty";
+    sidebar-mode: true;
+    cycle: true;
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+
+    kb-mode-next: "Shift+Right,Control+Tab";
+    kb-mode-previous: "Shift+Left,Control+ISO_Left_Tab";
+}
+
+@theme "smyrnis"
