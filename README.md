@@ -52,3 +52,15 @@ Development Tools:
 - SSH
 - Node.js
 - npm
+
+
+## Containts hyprland configuration
+
+Hyprland instalation script
+arch_setup/hypr_setup.sh
+
+- rofi
+- waybar
+- hyprlock
+-hypridle
+- mako
