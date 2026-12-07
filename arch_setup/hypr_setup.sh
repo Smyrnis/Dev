@@ -2,56 +2,61 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
-BACKUP_DIR="$HOME/.config-backups/smyrnis-$(date +'%Y%m%d-%H%M%S')"
+# Repository paths
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(dirname "$SCRIPT_DIR")"
 
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
+BACKUP_DIR="$HOME/.config-backups/hypr-$(date +'%Y%m%d-%H%M%S')"
+
+# Configurations to install
 TARGETS=(
     hypr
     waybar
     rofi
-    ghostty
     mako
     hyprlock
     hypridle
 )
 
-# Create configuration directory.
+# Create configuration directory
 mkdir -p "$CONFIG_DIR"
 
-# Make repository scripts executable.
+echo "Setting up Hyprland configurations..."
+echo "Repository: $REPO_DIR"
+echo
+
+# Make scripts executable
 if [[ -d "$REPO_DIR/scripts" ]]; then
     find "$REPO_DIR/scripts" -type f -name "*.sh" -exec chmod +x {} +
 fi
 
-# Link configuration directories.
+# Install configurations
 for name in "${TARGETS[@]}"; do
     src="$REPO_DIR/$name"
     dest="$CONFIG_DIR/$name"
 
-    # Skip missing directories.
+    # Check source directory
     if [[ ! -d "$src" ]]; then
-        echo "Missing $src - skipping."
+        echo "Missing source: $src - skipping."
         continue
     fi
 
-    # Back up existing configurations.
+    # Back up existing configuration
     if [[ -e "$dest" || -L "$dest" ]]; then
         mkdir -p "$BACKUP_DIR"
         mv "$dest" "$BACKUP_DIR/$name"
-        echo "Backed up $dest -> $BACKUP_DIR/$name"
+        echo "Backed up: $dest"
     fi
 
-    # Create symbolic link.
+    # Create symbolic link
     ln -s "$src" "$dest"
-    echo "Linked $dest -> $src"
+    echo "Linked: $dest -> $src"
 done
 
 echo
-echo "Installation completed."
-echo "Repository: $REPO_DIR"
-echo "Config directory: $CONFIG_DIR"
+echo "Hyprland setup completed."
 
 if [[ -d "$BACKUP_DIR" ]]; then
-    echo "Backups: $BACKUP_DIR"
+    echo "Backups saved to: $BACKUP_DIR"
 fi
