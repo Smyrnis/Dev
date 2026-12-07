@@ -1,3 +1,4 @@
+
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -15,29 +16,42 @@ TARGETS=(
     hypridle
 )
 
+# Create configuration directory.
 mkdir -p "$CONFIG_DIR"
-chmod +x "$REPO_DIR/scripts/"*.sh 2>/dev/null || true
 
+# Make repository scripts executable.
+if [[ -d "$REPO_DIR/scripts" ]]; then
+    find "$REPO_DIR/scripts" -type f -name "*.sh" -exec chmod +x {} +
+fi
+
+# Link configuration directories.
 for name in "${TARGETS[@]}"; do
     src="$REPO_DIR/$name"
     dest="$CONFIG_DIR/$name"
-    
+
+    # Skip missing directories.
     if [[ ! -d "$src" ]]; then
         echo "Missing $src - skipping."
         continue
     fi
-    
+
+    # Back up existing configurations.
     if [[ -e "$dest" || -L "$dest" ]]; then
         mkdir -p "$BACKUP_DIR"
         mv "$dest" "$BACKUP_DIR/$name"
         echo "Backed up $dest -> $BACKUP_DIR/$name"
     fi
-    
+
+    # Create symbolic link.
     ln -s "$src" "$dest"
     echo "Linked $dest -> $src"
 done
 
-ln -sfn "$REPO_DIR/scripts" "$CONFIG_DIR/hypr/scripts"
-ln -sfn "$REPO_DIR/wallpapers" "$CONFIG_DIR/hypr/wallpapers"
+echo
+echo "Installation completed."
+echo "Repository: $REPO_DIR"
+echo "Config directory: $CONFIG_DIR"
 
-echo "DONE."
+if [[ -d "$BACKUP_DIR" ]]; then
+    echo "Backups: $BACKUP_DIR"
+fi
