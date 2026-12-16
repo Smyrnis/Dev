@@ -4,6 +4,13 @@
 # bash specific operations
 alias clr='clear'
 
+# tmux
+alias tmls='tmux ls'
+alias tmatch='tmux attach -t'
+alias tmkill='tmux kill-session -t'
+# tmux kill all sessions except the one working on.
+alias tmkillall='tmux kill-session -a'
+
 # Path and movement
 alias ..='cd ..'
 alias dev='cd /media/HDD/Running'
@@ -12,5 +19,5 @@ alias dev='cd /media/HDD/Running'
 alias gs='git status'
 
 # Applications
-alias cl='claude' 
+cl() { if [ -n "$TMUX" ]; then claude "$@"; else tmux new-session claude "$@"; fi; }
 alias code='ttt'
