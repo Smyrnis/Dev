@@ -1,0 +1,70 @@
+// Zed settings
+// Theme dark 'mode' AfterNight is on united-gnome-theme version 0.6.13 or better
+{
+  "cursor_animation": {
+    "enabled": false
+  },
+  "tabs": {
+    "file_icons": true
+  },
+  "title_bar": {
+    "show_branch_status_icon": false
+  },
+  "vim": {
+    "cursor_shape": {
+
+    }
+  },
+  "terminal": {
+    "font_size": 13.0,
+    "font_family": "Hack",
+    "copy_on_select": false
+  },
+  "markdown_preview": {
+    "font_family": "Hack"
+  },
+  "buffer_font_family": "Hack",
+  "ui_font_family": "Hack",
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 0
+    }
+  },
+  "cursor_shape": "bar",
+  "cursor_blink": false,
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "right"
+  },
+  "collaboration_panel": {
+    "dock": "right"
+  },
+  "agent": {
+    "threads_sidebar": {
+      "position": "right"
+    },
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "file_icons": true,
+    "dock": "left"
+  },
+  "on_new_window": "empty_tab",
+  "icon_theme": "JetBrains New UI Icons (Dark)",
+  "base_keymap": "JetBrains",
+  "ui_font_size": 17.0,
+  "use_system_path_prompts": false,
+  "use_system_prompts": false,
+  "use_system_window_tabs": true,
+  "buffer_font_size": 15.0,
+  "theme": {
+    "mode": "dark",
+    "light": "Ayu Light",
+    "dark": "AfterNight",
+  },
+  "window_decorations": "server"
+}
