@@ -1,0 +1,20 @@
+# Nano editor configuration
+set linenumbers
+set autoindent
+set tabsize 4
+set tabstospaces
+set minibar
+set softwrap
+set atblanks
+set positionlog
+set mouse
+
+# Syntax highlighting
+include "/usr/share/nano/*.nanorc"
+
+# Interface colors
+set titlecolor black,cyan
+set statuscolor black,cyan
+set numbercolor gray
+set keycolor cyen
+set functioncolor orange
