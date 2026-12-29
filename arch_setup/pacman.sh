@@ -5,6 +5,7 @@ set -euo pipefail
 echo "Updating system..."
 sudo pacman -Syu
 
+# Some of them are KDE releated apps.
 PACMAN_APPS=(
     dolphine
     discord
@@ -21,7 +22,6 @@ PACMAN_APPS=(
 
 TUI_APPS=(
     lazygit
-    ttt
     lazydocker
     trippy
 )
@@ -41,6 +41,7 @@ DEV_TOOLS=(
     openssh
     nodejs
     npm
+    tmux
 )
 
 OTHER_TOOLS=(
